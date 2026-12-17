@@ -1,6 +1,6 @@
 "use server";
 
-import { APP_NAME, APP_VERSION } from "@/lib/site";
+import { APP_NAME, APP_VERSION, SUPPORT_EMAIL } from "@/lib/site";
 import {
   EMPTY_CONTACT,
   readContact,
@@ -36,7 +36,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const key = process.env.HUB_KEY;
   if (!key) {
     console.error("sendContact: HUB_KEY is not set");
-    return fail("The contact form isn’t set up yet. Please email us instead.");
+    return fail(`The contact form isn’t set up yet. Please email ${SUPPORT_EMAIL} instead.`);
   }
 
   try {

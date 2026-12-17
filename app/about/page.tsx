@@ -1,65 +1,50 @@
 import type { Metadata } from "next";
-import {
-  APP_NAME,
-  APP_VERSION,
-  DEVELOPER_BIO,
-  DEVELOPER_NAME,
-  DEVELOPER_ROLE,
-  HOW_TO_PLAY,
-  SOCIAL_LINKS,
-  WEBSITE_URL,
-} from "@/lib/site";
+import { APP_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "The story behind Snakepad, a Snakes & Ladders game for phone and browser, how to play, and the developer who built it.",
+    "The story behind Snakepad, a Snakes & Ladders game crafted for seamless play across phone and browser.",
   alternates: { canonical: "/about" },
 };
 
+const HIGHLIGHTS = [
+  {
+    title: "Cross-Platform Play",
+    text: "Create a room on your phone and have friends join instantly from any web browser — moves sync in real time.",
+  },
+  {
+    title: "Private & Distraction-Free",
+    text: "No sign-ups, no ads, and no tracking. Open a board and start rolling in seconds.",
+  },
+];
+
 export default function AboutPage() {
   return (
-    <div className="panel">
-      <h1>About Us</h1>
-      <div className="card">
-        <h3>Our Story</h3>
-        <p>
-          {APP_NAME} brings the timeless family board game to your phone and browser, dressed in
-          gold and ivory. We wanted a version that feels as good as a hand-crafted wooden board:
-          calm, elegant and fun for every generation, and now one you can play live with friends
-          wherever they are.
+    <div className="panel panel-wide">
+      <div className="panel-head">
+        <span className="section-kicker">Our Story</span>
+        <h1>About Us</h1>
+        <p className="muted">
+          A refined take on the classic Snakes &amp; Ladders board game for browser and mobile.
         </p>
       </div>
       <div className="card">
-        <h3>How to Play</h3>
-        <ol className="numbered">
-          {HOW_TO_PLAY.map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ol>
+        <h3>Why We Built {APP_NAME}</h3>
+        <p>
+          {APP_NAME} brings the timeless family board game to your phone and browser with a calm,
+          tactile finish. We wanted an experience that feels like gathering around a hand-crafted
+          board: clear turns, smooth animations, and effortless live rooms for friends anywhere.
+        </p>
       </div>
-      <div className="card">
-        <h3>About the Developer</h3>
-        <p className="setting-label">{DEVELOPER_NAME}</p>
-        <p className="muted small">{DEVELOPER_ROLE}</p>
-        <p>{DEVELOPER_BIO}</p>
-        <div className="social-links">
-          <a href={WEBSITE_URL} target="_blank" rel="noopener noreferrer">
-            Portfolio
-          </a>
-          {SOCIAL_LINKS.map((link) => (
-            <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">
-              {link.label}
-            </a>
-          ))}
-        </div>
+      <div className="responsive-grid">
+        {HIGHLIGHTS.map((item) => (
+          <div key={item.title} className="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
       </div>
-      <div className="card">
-        <h3>Details</h3>
-        <p>Developer: {DEVELOPER_NAME}</p>
-        <p>Version: {APP_VERSION}</p>
-      </div>
-      <p className="muted center">Crafted with care</p>
     </div>
   );
 }

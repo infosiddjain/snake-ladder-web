@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import SettingsForm from "@/components/SettingsForm";
-import { APP_VERSION } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Settings",
@@ -12,17 +10,14 @@ export const metadata: Metadata = {
 export default function SettingsPage() {
   return (
     <div className="panel">
-      <h1>Settings</h1>
-      <SettingsForm />
-      <div className="card">
-        <h3>More</h3>
-        <nav className="link-list">
-          <Link href="/about">About Us</Link>
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/contact">Contact Us</Link>
-        </nav>
+      <div className="panel-head">
+        <span className="section-kicker">Preferences</span>
+        <h1>Settings</h1>
+        <p className="muted">
+          Manage background music and sound effects while playing in your browser.
+        </p>
       </div>
-      <p className="muted center small">Version {APP_VERSION}</p>
+      <SettingsForm />
     </div>
   );
 }

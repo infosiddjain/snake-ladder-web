@@ -11,8 +11,11 @@ export default function SettingsForm() {
   const settings = useSettings();
 
   return (
-    <div className="card">
-      <h3>Audio</h3>
+    <div className="card settings-card">
+      <div className="form-head">
+        <h3>Audio Controls</h3>
+        <p className="muted small">Your preferences are saved automatically in this browser.</p>
+      </div>
       {ROWS.map(({ key, label, description }) => (
         <label key={key} className="setting-row">
           <span className="grow">
@@ -33,7 +36,7 @@ export default function SettingsForm() {
           />
         </label>
       ))}
-      <p className="muted small">
+      <p className="muted small settings-note">
         Music starts after your first click or tap, as browsers don’t allow pages to play sound
         before that.
       </p>

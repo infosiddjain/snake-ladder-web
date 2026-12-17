@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Playfair_Display } from "next/font/google";
+import { Baloo_2, Fredoka, Lilita_One } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import AudioController from "@/components/AudioController";
+import { GearIcon, SocialIcon } from "@/components/Icons";
 import {
   APP_NAME,
   APP_TAGLINE,
   DEVELOPER_NAME,
   DEVELOPER_ROLE,
+  PLAY_STORE_URL,
   SITE_DESCRIPTION,
   SITE_URL,
   SOCIAL_LINKS,
@@ -15,13 +17,19 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const lilitaOne = Lilita_One({
+  variable: "--font-display",
+  weight: "400",
   subsets: ["latin"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-serif",
+const fredoka = Fredoka({
+  variable: "--font-heading",
+  subsets: ["latin"],
+});
+
+const baloo2 = Baloo_2({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
@@ -73,6 +81,7 @@ const JSON_LD = {
       "@type": ["VideoGame", "WebApplication"],
       name: `${APP_NAME} — ${APP_TAGLINE}`,
       url: `${SITE_URL}/play`,
+      installUrl: PLAY_STORE_URL,
       description: SITE_DESCRIPTION,
       genre: ["Board game", "Family game"],
       gamePlatform: ["Web browser", "Android", "iOS"],
@@ -95,47 +104,88 @@ const JSON_LD = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a14",
+  themeColor: "#120908",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${playfair.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+    <html
+      lang="en"
+      className={`${lilitaOne.variable} ${fredoka.variable} ${baloo2.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
         />
         <header className="site-header">
-          <Link href="/" className="brand">
-            <Image src="/logo.svg" alt="" width={36} height={36} className="brand-logo" priority />
-            <span>{APP_NAME}</span>
-          </Link>
-          <nav className="site-nav">
-            <AudioController />
-            <Link href="/settings" className="icon-btn" aria-label="Settings" title="Settings">
-              ⚙
+          <div className="header-inner">
+            <Link href="/" className="brand">
+              <Image src="/logo.svg" alt="" width={36} height={36} className="brand-logo" priority />
+              <span>{APP_NAME}</span>
             </Link>
-            <Link href="/play" className="btn btn-primary btn-sm">
-              Play Online
-            </Link>
-          </nav>
+            <nav className="site-nav">
+              <AudioController />
+              <Link href="/settings" className="icon-btn" aria-label="Settings" title="Settings">
+                <GearIcon />
+              </Link>
+              <Link href="/play" className="btn btn-primary btn-sm">
+                Play Online
+              </Link>
+            </nav>
+          </div>
         </header>
         <main className="flex-1 flex flex-col">{children}</main>
         <footer className="site-footer">
-          <nav className="footer-links">
-            <Link href="/about">About Us</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/contact">Contact</Link>
-            <Link href="/settings">Settings</Link>
-          </nav>
-          <p>{APP_NAME} · {APP_TAGLINE}</p>
-          <p>
-            Made by{" "}
-            <a href={WEBSITE_URL} target="_blank" rel="noopener noreferrer" className="footer-credit">
-              {DEVELOPER_NAME}
-            </a>
-          </p>
+          <div className="footer-inner">
+            <div className="footer-top">
+              <div className="footer-brand">
+                <Link href="/" className="brand">
+                  <Image src="/logo.svg" alt="" width={32} height={32} className="brand-logo" />
+                  <span>{APP_NAME}</span>
+                </Link>
+                <p className="footer-tagline">{APP_TAGLINE} · Play live with friends across app &amp; web.</p>
+              </div>
+              <nav className="footer-links" aria-label="Footer navigation">
+                <Link href="/">Home</Link>
+                <Link href="/play">Play Online</Link>
+                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                  Android App
+                </a>
+                <Link href="/about">About Us</Link>
+                <Link href="/privacy">Privacy</Link>
+                <Link href="/contact">Contact</Link>
+                <Link href="/settings">Settings</Link>
+              </nav>
+            </div>
+            <div className="footer-follow">
+              <span className="footer-follow-label">Follow Us</span>
+              <nav className="footer-social" aria-label="Social links">
+                {SOCIAL_LINKS.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-social-btn"
+                    aria-label={link.label}
+                    title={link.label}
+                  >
+                    <SocialIcon name={link.label} />
+                  </a>
+                ))}
+              </nav>
+            </div>
+            <div className="footer-bottom">
+              <p>
+                Developed by{" "}
+                <a href={WEBSITE_URL} target="_blank" rel="noopener noreferrer" className="footer-credit">
+                  {DEVELOPER_NAME}
+                </a>
+              </p>
+            </div>
+          </div>
         </footer>
       </body>
     </html>

@@ -68,30 +68,35 @@ export default function ContactForm() {
         onSubmit={onSubmit}
         noValidate
       >
-        <h3>Send a Message</h3>
-        <label className="field" htmlFor="contact-name">
-          Name
-          <input
-            {...fieldProps("name")}
-            type="text"
-            autoComplete="name"
-            maxLength={CONTACT_LIMITS.name}
-            placeholder="Your name"
-            required
-          />
-          {fieldError("name")}
-        </label>
-        <label className="field" htmlFor="contact-email">
-          Email
-          <input
-            {...fieldProps("email")}
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            required
-          />
-          {fieldError("email")}
-        </label>
+        <div className="form-head">
+          <h3>Send a Message</h3>
+          <p className="muted small">Fill in the details below and we’ll get back to you soon.</p>
+        </div>
+        <div className="form-row">
+          <label className="field" htmlFor="contact-name">
+            Name
+            <input
+              {...fieldProps("name")}
+              type="text"
+              autoComplete="name"
+              maxLength={CONTACT_LIMITS.name}
+              placeholder="Your name"
+              required
+            />
+            {fieldError("name")}
+          </label>
+          <label className="field" htmlFor="contact-email">
+            Email
+            <input
+              {...fieldProps("email")}
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              required
+            />
+            {fieldError("email")}
+          </label>
+        </div>
         <label className="field" htmlFor="contact-message">
           Message
           <textarea
@@ -105,9 +110,11 @@ export default function ContactForm() {
         </label>
         {/* Spam trap: hidden from people, bots fill it in. */}
         <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-        <button type="submit" className="btn btn-primary self-center" disabled={pending}>
-          {pending ? "Sending…" : "Send Message"}
-        </button>
+        <div className="form-actions">
+          <button type="submit" className="btn btn-primary" disabled={pending}>
+            {pending ? "Sending…" : "Send Message"}
+          </button>
+        </div>
       </form>
 
       {state.status !== "idle" && !pending && (

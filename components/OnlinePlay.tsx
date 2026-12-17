@@ -61,7 +61,11 @@ function Entry({ online }: { online: OnlineGame }) {
 
   return (
     <div className="panel">
-      <h1>Play Online</h1>
+      <div className="panel-head">
+        <span className="section-kicker">Online Arena</span>
+        <h1>Play Online</h1>
+        <p className="muted">Enter your name to create a room or join with a 6-letter code.</p>
+      </div>
       <label className="field">
         <span>Your name</span>
         <input
