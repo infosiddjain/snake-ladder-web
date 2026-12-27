@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Fredoka, Lilita_One } from "next/font/google";
+import { Fredoka } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import AudioController from "@/components/AudioController";
@@ -17,19 +17,8 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
-const lilitaOne = Lilita_One({
-  variable: "--font-display",
-  weight: "400",
-  subsets: ["latin"],
-});
-
 const fredoka = Fredoka({
-  variable: "--font-heading",
-  subsets: ["latin"],
-});
-
-const baloo2 = Baloo_2({
-  variable: "--font-body",
+  variable: "--font-fredoka",
   subsets: ["latin"],
 });
 
@@ -47,7 +36,9 @@ export const metadata: Metadata = {
     "multiplayer board game",
     "online board game",
     "snake and ladder game",
-    "saap seedhi",
+    "saap sidi",
+    "saanp sidi game",
+    "daily puzzle game",
     APP_NAME,
   ],
   authors: [{ name: DEVELOPER_NAME, url: WEBSITE_URL }],
@@ -84,11 +75,11 @@ const JSON_LD = {
       installUrl: PLAY_STORE_URL,
       description: SITE_DESCRIPTION,
       genre: ["Board game", "Family game"],
-      gamePlatform: ["Web browser", "Android", "iOS"],
+      gamePlatform: ["Web browser", "Android"],
       applicationCategory: "GameApplication",
       operatingSystem: "Any",
-      playMode: "MultiPlayer",
-      numberOfPlayers: { "@type": "QuantitativeValue", minValue: 2, maxValue: 4 },
+      playMode: ["SinglePlayer", "MultiPlayer"],
+      numberOfPlayers: { "@type": "QuantitativeValue", minValue: 1, maxValue: 4 },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       author: { "@id": `${SITE_URL}/#developer` },
     },
@@ -111,7 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${lilitaOne.variable} ${fredoka.variable} ${baloo2.variable} h-full antialiased`}
+      className={`${fredoka.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
@@ -145,10 +136,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <Image src="/logo.svg" alt="" width={32} height={32} className="brand-logo" />
                   <span>{APP_NAME}</span>
                 </Link>
-                <p className="footer-tagline">{APP_TAGLINE} · Play live with friends across app &amp; web.</p>
+                <p className="footer-tagline">{APP_TAGLINE} · A new climb every day, and live rooms with friends.</p>
               </div>
               <nav className="footer-links" aria-label="Footer navigation">
                 <Link href="/">Home</Link>
+                <Link href="/daily">Daily Climb</Link>
                 <Link href="/play">Play Online</Link>
                 <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
                   Android App

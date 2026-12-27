@@ -7,6 +7,7 @@ import {
   SNAKES,
   squareCenter,
 } from "@/lib/game";
+import { CrownIcon } from "./Icons";
 
 const CELL_COLORS = ["#f7e7c4", "#dcebd2", "#f5d3cf", "#d6e4f2", "#fbeccb"];
 const SNAKE_SKINS = [
@@ -95,7 +96,7 @@ export default function Board({ players }: { players: Player[] }) {
                       square === FINAL_SQUARE ? "#e9c75a" : CELL_COLORS[square % CELL_COLORS.length],
                   }}
                 >
-                  {square === FINAL_SQUARE ? "♛" : square}
+                  {square === FINAL_SQUARE ? <CrownIcon className="crown" /> : square}
                 </div>
               );
             }),

@@ -66,3 +66,56 @@ export function SocialIcon({ name }: { name: string }) {
       );
   }
 }
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+export function AlertIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5v5M12 16.2v.1" />
+    </svg>
+  );
+}
+
+export function FlameIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden {...props}>
+      <path d="M13 2c.6 3.4-1 5-2.6 6.800C8.700 10.700 7 12.400 7 15.200 7 18.500 9.300 21 12.300 21 15.600 21 18 18.700 18 15.300c0-2.400-1.100-4.300-2.500-5.900-.2 1.300-.8 2.200-1.700 2.700C14.600 8.500 15 4.600 13 2z" />
+    </svg>
+  );
+}
+
+export function TrophyIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
+      <path d="M7 4h10v6a5 5 0 0 1-10 0V4zM7 6H4v1.500A3.500 3.500 0 0 0 7.300 11M17 6h3v1.500a3.500 3.500 0 0 1-3.300 3.500M12 15v4M8.500 20h7" />
+    </svg>
+  );
+}
+
+export function CrownIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M3 7l4.500 4L12 4l4.500 7L21 7l-2 11H5L3 7zM5 19.500h14V21H5z" />
+    </svg>
+  );
+}
+
+export function Stars({ stars }: { stars: number }) {
+  return (
+    <span className="stars" role="img" aria-label={`${stars} of 3 stars`}>
+      {[1, 2, 3].map((n) => (
+        <svg key={n} viewBox="0 0 24 24" fill={n <= stars ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
+          <path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8L12 3z" />
+        </svg>
+      ))}
+    </span>
+  );
+}

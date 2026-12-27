@@ -13,18 +13,19 @@ interface DiceProps {
   color: string;
   rolling: boolean;
   disabled: boolean;
-  onRoll: () => void;
+  label: string;
+  onPress: () => void;
 }
 
-export default function Dice({ value, color, rolling, disabled, onRoll }: DiceProps) {
+export default function Dice({ value, color, rolling, disabled, label, onPress }: DiceProps) {
   return (
     <button
       type="button"
       className={`dice ${rolling ? "dice-rolling" : ""}`}
       style={{ boxShadow: `0 0 0 3px ${color}, 0 0 24px ${color}66` }}
       disabled={disabled}
-      onClick={onRoll}
-      aria-label={`Roll the dice, showing ${value}`}
+      onClick={onPress}
+      aria-label={label}
     >
       {Array.from({ length: 9 }, (_, slot) => (
         <span key={slot} className={PIPS[value].includes(slot) ? "pip" : ""} />

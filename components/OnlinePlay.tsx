@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { OnlineGame, useOnlineGame } from "@/lib/useOnlineGame";
 import Board from "./Board";
 import Dice from "./Dice";
+import { TrophyIcon } from "./Icons";
 
 const NAME_KEY = "snakes-ladders:player-name";
 const MAX_NAME_LENGTH = 12;
@@ -205,7 +206,8 @@ function Game({ online }: { online: OnlineGame }) {
             color={current.color}
             rolling={online.phase === "rolling"}
             disabled={online.phase !== "idle" || !online.isMyTurn || online.connection !== "open"}
-            onRoll={online.roll}
+            label={`Roll the dice, showing ${online.diceFace}`}
+            onPress={online.roll}
           />
           <p className="muted">{hint}</p>
         </div>
@@ -213,7 +215,9 @@ function Game({ online }: { online: OnlineGame }) {
       <Status online={online} />
       {showWinner && (
         <div className="overlay">
-          <div className="trophy">🏆</div>
+          <div className="trophy">
+            <TrophyIcon />
+          </div>
           <h2 style={{ color: game.winner!.color }}>{game.winner!.name} wins!</h2>
           {online.isHost ? (
             <button type="button" className="btn btn-primary" onClick={online.start}>

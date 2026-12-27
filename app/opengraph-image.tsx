@@ -21,16 +21,16 @@ export default async function Image() {
           alignItems: "center",
           gap: 64,
           padding: "0 96px",
-          background: "radial-gradient(circle at 30% 40%, #23234a, #0a0a14 70%)",
-          color: "#fbf5e6",
+          background: "radial-gradient(circle at 30% 40%, #392724, #120908 70%)",
+          color: "#F7ECE8",
         }}
       >
         <img src={logoSrc} width={300} height={300} alt="" style={{ borderRadius: 64 }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 36, color: "#d4af37", letterSpacing: 4, textTransform: "uppercase" }}>
+          <div style={{ fontSize: 36, color: "#E2B3A7", letterSpacing: 4, textTransform: "uppercase" }}>
             {APP_TAGLINE}
           </div>
-          <div style={{ fontSize: 120, fontWeight: 700, color: "#f3d98b", lineHeight: 1.1 }}>{APP_NAME}</div>
+          <div style={{ fontSize: 120, fontWeight: 700, color: "#F3D5CD", lineHeight: 1.1 }}>{APP_NAME}</div>
           <div style={{ fontSize: 40, marginTop: 16, maxWidth: 620 }}>
             Play live with friends — share a room code, roll the dice.
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState, type FormEvent } from "react";
 import { sendContact } from "@/app/actions/contact";
 import {
@@ -11,6 +12,7 @@ import {
   type ContactField,
   type ContactState,
 } from "@/lib/contact";
+import { AlertIcon, CheckIcon } from "./Icons";
 
 const initialState: ContactState = {
   status: "idle",
@@ -115,6 +117,9 @@ export default function ContactForm() {
             {pending ? "Sending…" : "Send Message"}
           </button>
         </div>
+        <p className="muted small">
+          We use your name and email only to reply. See the <Link href="/privacy">Privacy Policy</Link>.
+        </p>
       </form>
 
       {state.status !== "idle" && !pending && (
@@ -124,7 +129,7 @@ export default function ContactForm() {
           className="toast"
           data-status={state.status}
         >
-          {state.status === "success" ? "✓ " : "⚠ "}
+          {state.status === "success" ? <CheckIcon /> : <AlertIcon />}
           {state.message}
         </div>
       )}

@@ -3,33 +3,26 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "@/lib/config";
 
-/** Calls the backend root route and shows what it says. */
+const LABELS = {
+  checking: "Waking up the game server…",
+  online: "Online rooms are ready",
+  offline: "Online rooms are unavailable right now. The Daily Climb still works.",
+};
+
+/** Pings the game server, which also wakes it if it was asleep. */
 export default function BackendStatus() {
-  const [status, setStatus] = useState<"checking" | "online" | "offline">("checking");
-  const [reply, setReply] = useState("");
+  const [status, setStatus] = useState<keyof typeof LABELS>("checking");
 
   useEffect(() => {
     fetch(API_URL)
-      .then((res) => res.text())
-      .then((text) => {
-        setReply(text);
-        setStatus("online");
-      })
+      .then((res) => setStatus(res.ok ? "online" : "offline"))
       .catch(() => setStatus("offline"));
   }, []);
 
   return (
-    <div className="status-pill" data-status={status}>
+    <div className="status-pill" data-status={status} role="status">
       <span className="status-dot" />
-      <span>
-        {status === "checking" && "Checking game server…"}
-        {status === "online" && (
-          <>
-            Game server online — it says <q>{reply}</q>
-          </>
-        )}
-        {status === "offline" && `Game server offline (${API_URL})`}
-      </span>
+      <span>{LABELS[status]}</span>
     </div>
   );
 }

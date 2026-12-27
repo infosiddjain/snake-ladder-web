@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import BackendStatus from "@/components/BackendStatus";
+import DailyTeaser from "@/components/DailyTeaser";
 import { PlayStoreIcon } from "@/components/Icons";
 import { APP_NAME, APP_TAGLINE, PLAY_STORE_URL } from "@/lib/site";
 
@@ -27,6 +28,14 @@ const ARENA_STATS = [
 
 const FAQ = [
   {
+    q: "Is this the same as Saap Sidi?",
+    a: "Yes. Saap Sidi (also written Saanp Seedhi) is the Hindi name for Snakes & Ladders, and the rules are the same.",
+  },
+  {
+    q: "How does the Daily Climb work?",
+    a: "You see two dice each turn and play one of them. The dice are the same for everyone that day, so the challenge is to reach 100 in the fewest moves. A new one starts at midnight.",
+  },
+  {
     q: "How many players can join an online room?",
     a: "Two to four players per room. Friends can join from any web browser or the Snakepad mobile app.",
   },
@@ -52,15 +61,11 @@ export default function Home() {
     <div className="page">
       <section className="hero">
         <div className="hero-copy">
-          <span className="hero-badge">
-            <span className="hero-badge-dot" aria-hidden />
-            Classic &amp; Online Arena
-          </span>
           <p className="eyebrow">{APP_TAGLINE}</p>
           <h1>{APP_NAME}</h1>
           <p className="lead">
-            Play Snakes &amp; Ladders live with friends across mobile and web. Host a private room,
-            share your 6-letter code, and roll together in real time — free, with zero sign-up.
+            Solve a new climb every day, or open a private room, share the 6-letter code and play
+            live with friends on the web and in the app. Free, with no ads and no sign-up.
           </p>
           <div className="hero-actions">
             <Link href="/play" className="btn btn-primary">
@@ -96,6 +101,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <DailyTeaser />
 
       <section id="how" className="section">
         <div className="section-head">

@@ -4,7 +4,7 @@ import { PRIVACY_EFFECTIVE_DATE, PRIVACY_SECTIONS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Snakepad collects no personal information: no accounts, no ads and no analytics. Read how the game handles your data.",
+    "No accounts, no ads and no tracking. Read what the Snakepad app and website store on your device, and what happens when you play online or contact us.",
   alternates: { canonical: "/privacy" },
 };
 
